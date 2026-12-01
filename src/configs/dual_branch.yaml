@@ -1,0 +1,23 @@
+# Dual-branch CNN + YOLOv12 configuration
+
+# YOLO branch (global features)
+yolo_model: yolov12n
+yolo_pretrained: true
+
+# CNN branch (local features)
+cnn_backbone: resnet18
+cnn_pretrained: true
+
+# Fusion
+fusion_method: orthogonal  # orthogonal | concat | attention
+fusion_dim: 512
+
+# Training
+epochs: 150
+batch: 16
+imgsz: 640
+device: 0
+lr: 0.001
+
+# Data
+data: data/tianchi_fabric/data.yaml

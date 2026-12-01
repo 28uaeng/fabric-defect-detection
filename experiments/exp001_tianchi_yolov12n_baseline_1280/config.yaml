@@ -1,0 +1,25 @@
+name: tianchi_yolov12n_baseline_1280
+type: yolo
+
+data: data/tianchi_fabric/data.yaml
+model: yolov12n.pt
+epochs: 100
+batch: 8
+imgsz: 1280
+rect: true
+seed: 0
+patience: 30
+close_mosaic: 10
+device: 0
+workers: 8
+exist_ok: false
+
+depends_on: []
+
+required_outputs:
+  - results.csv
+  - results.png
+  - confusion_matrix.png
+  - weights/best.pt
+  - weights/last.pt
+

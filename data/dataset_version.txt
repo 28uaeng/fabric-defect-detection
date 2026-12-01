@@ -1,0 +1,11 @@
+dataset_version: tianchi-20260626-v1
+converter: scripts/convert_tianchi_to_yolo.py
+split_seed: 42
+train_images: 7661
+train_labels: 4747
+valid_images: 1915
+valid_labels: 1166
+test_images: 2830
+classes: 34
+image_size: 2446x1000
+

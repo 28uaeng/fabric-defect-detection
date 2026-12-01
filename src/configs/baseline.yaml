@@ -1,0 +1,13 @@
+# Baseline configuration for YOLOv12n on Tianchi fabric defect dataset
+model: yolov12n
+data: data/tianchi_fabric/data.yaml
+
+# Training hyperparameters
+epochs: 100
+batch: 16
+imgsz: 640
+device: 0
+
+# Dataset info
+classes: 34
+# 类别名称以 data/tianchi_fabric/data.yaml 为准

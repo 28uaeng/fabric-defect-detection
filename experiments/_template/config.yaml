@@ -1,0 +1,27 @@
+name: {{NAME}}
+type: yolo
+
+# Common settings
+data: data/tianchi_fabric/data.yaml
+seed: 0
+device: 0
+workers: 8
+depends_on: []
+
+# YOLO settings
+model: yolov12n.pt
+epochs: 100
+batch: 8
+imgsz: 1280
+rect: true
+patience: 30
+close_mosaic: 10
+exist_ok: false
+
+required_outputs:
+  - results.csv
+  - results.png
+  - confusion_matrix.png
+  - weights/best.pt
+  - weights/last.pt
+

@@ -1,0 +1,48 @@
+version: 1
+dataset_version: tianchi-20260626-v1
+
+experiments:
+  exp001_tianchi_yolov12n_baseline_1280:
+    status: ready
+    type: yolo
+    purpose: YOLOv12n baseline at imgsz 1280
+    depends_on: []
+    expected_metrics: null
+
+  exp002_tianchi_yolov12n_aug_1280:
+    status: ready
+    type: yolo
+    purpose: Data-augmented baseline at imgsz 1280
+    depends_on:
+      - exp001_tianchi_yolov12n_baseline_1280
+    expected_metrics: null
+
+  exp003_tianchi_dual_branch_v2:
+    status: blocked
+    type: python
+    purpose: Multi-scale dual-branch fusion
+    depends_on:
+      - exp001_tianchi_yolov12n_baseline_1280
+    reason: LocalBranch and orthogonal fusion need to be redesigned first.
+
+  exp004_tianchi_contrastive_v2:
+    status: blocked
+    type: python
+    purpose: Contrastive pretraining on normal images only
+    depends_on: []
+    reason: Dataset loader currently includes defect images and needs to be fixed.
+
+  exp005_tianchi_dual_branch_contrastive_v2:
+    status: blocked
+    type: python
+    purpose: Dual branch with contrastive initialization
+    depends_on:
+      - exp003_tianchi_dual_branch_v2
+      - exp004_tianchi_contrastive_v2
+
+  exp006_tianchi_gan_hold:
+    status: hold
+    type: python
+    purpose: GAN enhancement for detection
+    reason: Real noisy-clean pairs are required before integration.
+
