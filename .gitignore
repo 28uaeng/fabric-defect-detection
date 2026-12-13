@@ -8,7 +8,11 @@ __pycache__/
 
 # Datasets and archives
 data/*.zip
-data/tianchi_fabric/
+data/tianchi_fabric/*
+!data/tianchi_fabric/data.yaml
+!data/tianchi_fabric/data_v2.yaml
+!data/tianchi_fabric/split_manifest_v2.csv
+!data/tianchi_fabric/split_summary_v2.json
 
 # Model artifacts
 *.pt

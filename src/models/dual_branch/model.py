@@ -13,16 +13,6 @@ class OrthogonalFusion(nn.Module):
         return local_feat + global_feat
 
 
-class DualBranchModel(nn.Module):
-    """CNN branch + YOLOv12 branch with orthogonal fusion."""
-
-    def __init__(self):
-        super().__init__()
-        self.cnn_branch = None
-        self.fusion = OrthogonalFusion()
-
-    def forward(self, x):
-        return x
 """CNN-YOLOv12 dual-branch orthogonal fusion model.
 
 Architecture:

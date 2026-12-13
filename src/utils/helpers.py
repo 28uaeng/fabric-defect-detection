@@ -1,10 +1,11 @@
 """Shared utilities: paths, seeds, environment setup."""
+import os
 import random
 import numpy as np
 import torch
 from pathlib import Path
 
-PROJECT_ROOT = Path(r"D:\大创\中期\fabric-defect-detection")
+PROJECT_ROOT = Path(os.environ.get("FABRIC_PROJECT_ROOT", Path(__file__).resolve().parents[2]))
 
 
 def set_seed(seed=42):

@@ -17,20 +17,20 @@ echo "  Fabric Defect Detection - Setup"
 echo "=========================================="
 echo ""
 
-echo "[1/5] Removing official ultralytics..."
+echo "[1/6] Removing official ultralytics..."
 pip uninstall ultralytics -y 2>/dev/null || true
 echo "  OK"
 
-echo "[2/5] Installing YOLOv12 custom fork..."
+echo "[2/6] Installing YOLOv12 custom fork..."
 cd yolov12 && pip install -e . -q && cd "$PROJECT_DIR"
 echo "  OK"
 
-echo "[3/5] Installing project dependencies..."
+echo "[3/6] Installing project dependencies..."
 pip install -r requirements.txt -q
 pip install huggingface_hub pyyaml timm pycocotools supervision opencv-python -q
 echo "  OK"
 
-echo "[4/5] Setting up Arial font..."
+echo "[4/6] Setting up Arial font..."
 mkdir -p ~/.config/yolov12
 if wget -q --timeout=5 https://github.com/ultralytics/assets/releases/download/v0.0.0/Arial.ttf   -O ~/.config/yolov12/Arial.ttf 2>/dev/null; then
   echo "  Downloaded from GitHub"
@@ -40,12 +40,17 @@ else
     cp "$FONT" ~/.config/yolov12/Arial.ttf
     echo "  Used system font: $FONT"
   else
-    sed -i 's/check_font("Arial.ttf"/# check_font("Arial.ttf"/'       "$PROJECT_DIR/yolov12/ultralytics/data/utils.py" 2>/dev/null || true
-    echo "  Skipped font check"
+    echo "  No system font found; font check may fail."
   fi
 fi
 
-echo "[5/5] Verifying environment..."
+echo "[5/6] Preparing class-aware dataset split..."
+if [ ! -f "data/tianchi_fabric/data_v2.yaml" ]; then
+  python "$PROJECT_DIR/scripts/split_tianchi_v2.py"
+fi
+python "$PROJECT_DIR/scripts/check_data.py"
+
+echo "[6/6] Verifying environment..."
 python "$PROJECT_DIR/scripts/check_env.py"
 
 echo ""

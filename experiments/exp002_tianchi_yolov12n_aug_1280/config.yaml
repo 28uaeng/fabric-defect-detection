@@ -1,7 +1,7 @@
 name: tianchi_yolov12n_aug_1280
 type: yolo
 
-data: data/tianchi_fabric/data.yaml
+data: data/tianchi_fabric/data_v2.yaml
 model: experiments/exp001_tianchi_yolov12n_baseline_1280/weights/best.pt
 epochs: 200
 batch: 8

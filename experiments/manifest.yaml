@@ -1,5 +1,5 @@
 version: 1
-dataset_version: tianchi-20260626-v1
+dataset_version: tianchi-split-v2
 
 experiments:
   exp001_tianchi_yolov12n_baseline_1280:

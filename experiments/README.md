@@ -17,10 +17,16 @@ python scripts/new_experiment.py exp003_tianchi_dual_branch_v2 \
 python scripts/run_experiment.py exp001_tianchi_yolov12n_baseline_1280
 ```
 
-校验实验：
+校验训练产物：
 
 ```bash
 python scripts/validate_experiment.py exp001_tianchi_yolov12n_baseline_1280
+```
+
+逐类评估：
+
+```bash
+python scripts/evaluate_experiment.py exp001_tianchi_yolov12n_baseline_1280
 ```
 
 归档实验：

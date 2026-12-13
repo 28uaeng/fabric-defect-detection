@@ -31,13 +31,14 @@ pip install -r requirements.txt
 
 # 2. 查看数据集
 # data/tianchi_fabric/ — 天池工业织物瑕疵数据集，YOLO格式，34类
+# 当前训练配置使用 data/tianchi_fabric/data_v2.yaml
 
 # 3. 运行第一个管理化实验
 python scripts/run_experiment.py exp001_tianchi_yolov12n_baseline_1280
 
-# 4. 或手动训练基线模型
-cd yolov12
-yolo detect train model=yolov12n.pt data=../data/tianchi_fabric/data.yaml epochs=100 batch=32 imgsz=640
+# 4. 校验和评估会自动执行；手动补评估时：
+python scripts/validate_experiment.py exp001_tianchi_yolov12n_baseline_1280
+python scripts/evaluate_experiment.py exp001_tianchi_yolov12n_baseline_1280
 ```
 
 实验清单见 [experiments/README.md](./experiments/README.md)，管理规范见 [docs/实验管理规范.md](./docs/实验管理规范.md)，命令速查见 [docs/天池实验命令速查.md](./docs/天池实验命令速查.md)。
@@ -47,6 +48,8 @@ yolo detect train model=yolov12n.pt data=../data/tianchi_fabric/data.yaml epochs
 - [x] 申报书撰写与立项
 - [x] 核心技术调研（GAN去噪 / 双分支融合 / 对比学习）
 - [x] 天池工业数据集整理（12406张，34类，YOLO格式）
+- [x] 类别感知训练/验证划分与数据质量检查
+- [x] 实验管理、自动校验和逐类评估工具
 - [ ] 天池 YOLOv12n 基线重跑
 - [ ] 多通道GAN降噪模块重跑
 - [ ] CNN-YOLOv12双分支模型重跑

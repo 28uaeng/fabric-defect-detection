@@ -1,0 +1,43 @@
+# Tianchi Fabric Defect Dataset (YOLO format)
+# Source: Guangdong Smart Diagnosis of Cloth Flaw
+# Real industrial fabric defects, Foshan Nanhai
+# Classes: 34 defect types
+train: ./train/images
+val: ./valid/images
+test: ./test/images
+nc: 34
+names:
+  0: "三丝"
+  1: "云织"
+  2: "修痕"
+  3: "双纬"
+  4: "双经"
+  5: "吊经"
+  6: "整经结"
+  7: "断氨纶"
+  8: "断经"
+  9: "星跳"
+  10: "松经"
+  11: "死皱"
+  12: "毛粒"
+  13: "水渍"
+  14: "污渍"
+  15: "油渍"
+  16: "浆斑"
+  17: "浪纹档"
+  18: "烧毛痕"
+  19: "百脚"
+  20: "破洞"
+  21: "磨痕"
+  22: "稀密档"
+  23: "筘路"
+  24: "粗经"
+  25: "粗维"
+  26: "纬纱不良"
+  27: "纬缩"
+  28: "结头"
+  29: "色差档"
+  30: "花板跳"
+  31: "跳纱"
+  32: "跳花"
+  33: "轧痕"

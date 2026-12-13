@@ -48,6 +48,12 @@ def main():
         import ultralytics
         print(f"  YOLO v{ultralytics.__version__}")
         check(True, "Ultralytics installed")
+        import importlib.util
+        spec = importlib.util.find_spec("ultralytics")
+        check(
+            spec is not None and "yolov12" in str(spec.origin),
+            "Using project yolov12/ fork",
+        )
     except ImportError:
         check(False, "Ultralytics installed (pip install ultralytics)")
 
@@ -55,32 +61,49 @@ def main():
     print("\n[Project Structure]")
     check((PROJECT_ROOT / "yolov12").exists(), "yolov12/ codebase")
     check((PROJECT_ROOT / "data" / "tianchi_fabric").exists(), "data/tianchi_fabric/ dataset")
-    check((PROJECT_ROOT / "data" / "tianchi_fabric" / "data.yaml").exists(), "data/tianchi_fabric/data.yaml")
-    check((PROJECT_ROOT / "data" / "tianchi_fabric" / "train" / "images").exists(), "train images")
-    check((PROJECT_ROOT / "data" / "tianchi_fabric" / "valid" / "images").exists(), "valid images")
+    data_root = PROJECT_ROOT / "data" / "tianchi_fabric"
+    check((data_root / "data_v2.yaml").exists(), "data/tianchi_fabric/data_v2.yaml")
+    check((data_root / "train_v2" / "images").exists(), "train_v2 images")
+    check((data_root / "valid_v2" / "images").exists(), "valid_v2 images")
     check((PROJECT_ROOT / "data" / "tianchi_fabric" / "test" / "images").exists(), "test images")
 
     # Data YAML content
     print("\n[Dataset Config]")
     try:
         import yaml
-        with open(PROJECT_ROOT / "data" / "tianchi_fabric" / "data.yaml") as f:
+        with open(
+            PROJECT_ROOT / "data" / "tianchi_fabric" / "data_v2.yaml",
+            encoding="utf-8",
+        ) as f:
             cfg = yaml.safe_load(f)
         print(f"  Classes: {cfg['nc']} — {cfg['names']}")
         print(f"  Train: {cfg['train']}")
         print(f"  Valid: {cfg['val']}")
         print(f"  Test: {cfg['test']}")
     except Exception as e:
-        check(False, f"read data.yaml: {e}")
+        check(False, f"read data_v2.yaml: {e}")
+
+    print("\n[Dataset Quality]")
+    quality_report = PROJECT_ROOT / "reports" / "data_quality_report.json"
+    check(quality_report.exists(), "reports/data_quality_report.json")
+    if quality_report.exists():
+        try:
+            import json
+            with quality_report.open(encoding="utf-8") as f:
+                report = json.load(f)
+            check(report.get("valid") is True, "dataset quality report is valid")
+        except Exception as e:
+            check(False, f"read dataset quality report: {e}")
 
     print(f"\n{'=' * 50}")
     if errors:
         print(f"  {len(errors)} issue(s) found — fix before training")
         for e in errors:
             print(f"    - {e}")
-    else:
-        print("  All checks passed! Ready to train.")
+        raise SystemExit(1)
+    print("  All checks passed! Ready to train.")
     print(f"{'=' * 50}")
+    raise SystemExit(0)
 
 
 if __name__ == "__main__":

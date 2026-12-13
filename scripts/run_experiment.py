@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import platform
 import shlex
 import subprocess
 import sys
@@ -89,13 +90,17 @@ def check_dependencies(config: dict) -> None:
 def build_command(config: dict, exp_id: str) -> list[str]:
     exp_type = config.get("type", "yolo")
     if exp_type == "yolo":
+        # The managed directory is created before Ultralytics starts. The runner
+        # checks required outputs first, so reusing that exact directory is safe.
+        effective = dict(config)
+        effective["exist_ok"] = True
         command = ["yolo", "detect", "train"]
-        command += [f"{key}={config[key]}" for key in YOLO_BASE_KEYS if key in config]
+        command += [f"{key}={effective[key]}" for key in YOLO_BASE_KEYS if key in effective]
         command += [
-            f"{key}={bool(config[key])}" for key in YOLO_BOOL_KEYS if key in config
+            f"{key}={bool(effective[key])}" for key in YOLO_BOOL_KEYS if key in effective
         ]
         command += [
-            f"{key}={config[key]}" for key in YOLO_EXTRA_KEYS if key in config
+            f"{key}={effective[key]}" for key in YOLO_EXTRA_KEYS if key in effective
         ]
         command += ["project=experiments", f"name={exp_id}"]
         return command
@@ -138,6 +143,44 @@ def write_marker(exp_dir: Path, name: str, payload: dict) -> None:
     )
 
 
+def collect_environment_metadata() -> dict:
+    git_commit = None
+    try:
+        result = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        stdout = getattr(result, "stdout", None)
+        if result.returncode == 0 and stdout:
+            git_commit = str(stdout).strip()
+    except OSError:
+        pass
+
+    return {
+        "git_commit": git_commit,
+        "python": platform.python_version(),
+        "platform": f"{sys.platform}-{os.name}",
+    }
+
+
+def check_running_state(exp_dir: Path) -> None:
+    running = exp_dir / ".running"
+    if running.exists():
+        raise RuntimeError(
+            f"Stale or active run marker found: {running}. "
+            "Inspect the experiment before starting it again."
+        )
+    complete = exp_dir / ".complete"
+    if complete.exists():
+        raise RuntimeError(
+            f"Experiment is already marked complete: {complete}. "
+            "Archive it before rerunning."
+        )
+
+
 def main() -> int:
     args = parse_args()
     exp_dir = EXPERIMENTS_DIR / args.experiment_id
@@ -149,6 +192,12 @@ def main() -> int:
     if output_already_exists(config, exp_dir):
         print("[ERROR] Required outputs already exist. Archive this experiment first.")
         print("       bash scripts/archive_experiment.sh " + args.experiment_id)
+        return 2
+
+    try:
+        check_running_state(exp_dir)
+    except RuntimeError as exc:
+        print(f"[ERROR] {exc}")
         return 2
 
     check_dependencies(config)
@@ -163,7 +212,16 @@ def main() -> int:
 
     command = build_command(config, exp_dir.name)
     write_command_snapshot(command, exp_dir)
-    write_marker(exp_dir, ".running", {"command": command})
+    environment = collect_environment_metadata()
+    write_marker(
+        exp_dir,
+        ".running",
+        {
+            "command": command,
+            "started_at": datetime.now().astimezone().isoformat(),
+            **environment,
+        },
+    )
 
     print(f"[RUN] {args.experiment_id}")
     print(f"[LOG] {log_path}")
@@ -189,12 +247,53 @@ def main() -> int:
         print(f"[FAILED] Exit code {exit_code}")
         return exit_code
 
-    write_marker(exp_dir, ".complete", {"command": command})
     print("[DONE] Training finished. Running validation...")
     validation = subprocess.run(
         [sys.executable, str(ROOT / "scripts" / "validate_experiment.py"), exp_dir.name]
     )
-    return validation.returncode
+    if validation.returncode != 0:
+        write_marker(
+            exp_dir,
+            ".validation_failed",
+            {"command": command, "exit_code": validation.returncode},
+        )
+        print(f"[INVALID] Validation failed with exit code {validation.returncode}")
+        return validation.returncode
+
+    if config.get("type", "yolo") == "yolo":
+        print("[VALID] Outputs are complete. Running model evaluation...")
+        evaluation = subprocess.run(
+            [
+                sys.executable,
+                str(ROOT / "scripts" / "evaluate_experiment.py"),
+                exp_dir.name,
+            ]
+        )
+        if evaluation.returncode != 0:
+            write_marker(
+                exp_dir,
+                ".evaluation_failed",
+                {"command": command, "exit_code": evaluation.returncode},
+            )
+            print(
+                f"[FAILED] Model evaluation failed with exit code "
+                f"{evaluation.returncode}"
+            )
+            return evaluation.returncode
+
+    write_marker(
+        exp_dir,
+        ".complete",
+        {
+            "command": command,
+            "finished_at": datetime.now().astimezone().isoformat(),
+            "validation": "passed",
+            "evaluation": "passed" if config.get("type", "yolo") == "yolo" else "not-applicable",
+            **environment,
+        },
+    )
+    print("[COMPLETE] Experiment outputs passed validation and evaluation.")
+    return 0
 
 
 if __name__ == "__main__":

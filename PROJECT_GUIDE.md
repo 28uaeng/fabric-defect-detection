@@ -19,10 +19,11 @@ D:\大创\中期\
 │
 ├── data/                      # 【数据集目录】
 │   ├── tianchi_fabric/        # 天池工业织物瑕疵数据集（YOLO格式, 34类）
-│   │   ├── train/             # 训练集 images + labels (7661张)
-│   │   ├── valid/             # 验证集 (1915张)
+│   │   ├── train_v2/          # 类别感知训练集 images + labels (7661张)
+│   │   ├── valid_v2/          # 类别感知验证集 (1915张)
 │   │   ├── test/              # 测试集 (2830张)
-│   │   └── data.yaml          # 数据集配置文件
+│   │   ├── data_v2.yaml       # 当前数据集配置文件
+│   │   └── split_manifest_v2.csv
 │   ├── tianchi_classes.json   # 天池类别映射
 │   └── tianchi_fabric.zip     # 原始压缩包（备份，不解压）
 │

@@ -1,0 +1,106 @@
+import sys
+import tempfile
+import unittest
+from argparse import Namespace
+from pathlib import Path
+from unittest.mock import patch
+
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from scripts import run_experiment as runner
+
+
+class FakeProcess:
+    def __init__(self, stdout, exp_dir):
+        self.stdout = stdout
+        self.exp_dir = exp_dir
+
+    def __enter__(self):
+        (self.exp_dir / "results.csv").write_text(
+            "epoch,mAP50(B)\n1,0.25\n", encoding="utf-8"
+        )
+        weights = self.exp_dir / "weights"
+        weights.mkdir(exist_ok=True)
+        (weights / "best.pt").write_bytes(b"fake-weights")
+        return self
+
+    def __exit__(self, exc_type, exc, traceback):
+        return False
+
+    def wait(self):
+        return 0
+
+
+class RunExperimentTests(unittest.TestCase):
+    def test_build_yolo_command_reuses_experiment_directory(self):
+        config = {
+            "type": "yolo",
+            "model": "yolov12n.pt",
+            "data": "data/tianchi_fabric/data_v2.yaml",
+            "epochs": 1,
+            "batch": 1,
+            "imgsz": 1280,
+            "seed": 0,
+            "patience": 1,
+            "close_mosaic": 1,
+            "device": 0,
+            "workers": 1,
+            "rect": True,
+            "exist_ok": False,
+        }
+        command = runner.build_command(config, "exp_test")
+        self.assertIn("exist_ok=True", command)
+        self.assertIn("name=exp_test", command)
+        self.assertIn("project=experiments", command)
+        self.assertNotIn("name=exp_test2", command)
+
+    def test_end_to_end_markers_require_validation_and_evaluation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            exp_dir = tmp_root / "exp001_test"
+            exp_dir.mkdir()
+            (exp_dir / "config.yaml").write_text(
+                "\n".join(
+                    [
+                        "name: test",
+                        "type: yolo",
+                        "data: data.yaml",
+                        "model: model.pt",
+                        "epochs: 1",
+                        "batch: 1",
+                        "imgsz: 640",
+                        "rect: true",
+                        "seed: 0",
+                        "patience: 1",
+                        "close_mosaic: 1",
+                        "device: -1",
+                        "workers: 0",
+                        "exist_ok: false",
+                        "depends_on: []",
+                        "required_outputs:",
+                        "  - results.csv",
+                        "  - weights/best.pt",
+                    ]
+                ),
+                encoding="utf-8",
+            )
+
+            def fake_popen(command, **kwargs):
+                return FakeProcess(kwargs.get("stdout"), exp_dir)
+
+            with patch.object(runner, "EXPERIMENTS_DIR", tmp_root):
+                with patch.object(runner, "ROOT", tmp_root):
+                    with patch.object(runner, "parse_args", return_value=Namespace(experiment_id="exp001_test")):
+                        with patch.object(runner.subprocess, "Popen", side_effect=fake_popen):
+                            with patch.object(runner.subprocess, "run", return_value=Namespace(returncode=0)):
+                                self.assertEqual(runner.main(), 0)
+
+            self.assertTrue((exp_dir / ".complete").exists())
+            self.assertFalse((exp_dir / ".running").exists())
+            self.assertFalse((exp_dir / ".validation_failed").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

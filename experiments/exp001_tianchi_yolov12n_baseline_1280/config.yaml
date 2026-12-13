@@ -1,7 +1,7 @@
 name: tianchi_yolov12n_baseline_1280
 type: yolo
 
-data: data/tianchi_fabric/data.yaml
+data: data/tianchi_fabric/data_v2.yaml
 model: yolov12n.pt
 epochs: 100
 batch: 8
