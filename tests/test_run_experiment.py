@@ -55,6 +55,8 @@ class RunExperimentTests(unittest.TestCase):
         self.assertIn("name=exp_test", command)
         self.assertIn("project=experiments", command)
         self.assertNotIn("name=exp_test2", command)
+        data_argument = next(item for item in command if item.startswith("data="))
+        self.assertTrue(Path(data_argument.removeprefix("data=")).is_absolute())
 
     def test_end_to_end_markers_require_validation_and_evaluation(self):
         with tempfile.TemporaryDirectory() as tmp:

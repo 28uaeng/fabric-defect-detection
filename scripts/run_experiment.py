@@ -94,6 +94,10 @@ def build_command(config: dict, exp_id: str) -> list[str]:
         # checks required outputs first, so reusing that exact directory is safe.
         effective = dict(config)
         effective["exist_ok"] = True
+        if "data" in effective:
+            data_path = Path(effective["data"])
+            if not data_path.is_absolute():
+                effective["data"] = str((ROOT / data_path).resolve())
         command = ["yolo", "detect", "train"]
         command += [f"{key}={effective[key]}" for key in YOLO_BASE_KEYS if key in effective]
         command += [
