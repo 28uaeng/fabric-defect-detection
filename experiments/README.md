@@ -41,6 +41,8 @@ bash scripts/archive_experiment.sh exp001_tianchi_yolov12n_baseline_1280
 |------|------|------|
 | `exp001_tianchi_yolov12n_baseline_1280` | ready | 高分辨率 YOLOv12n 基线 |
 | `exp002_tianchi_yolov12n_aug_1280` | ready | 增强基线 |
+| `exp003_tianchi_yolov12n_1536_baseline` | ready | 1536 高分辨率基线 |
+| `exp004_tianchi_yolov12n_1536_aug` | ready | 1536 高分辨率增强版 |
 | `exp003_tianchi_dual_branch_v2` | blocked | 双分支代码需先修复 |
 | `exp004_tianchi_contrastive_v2` | blocked | 正常图对比学习代码需先修复 |
 | `exp005_tianchi_dual_branch_contrastive_v2` | blocked | 依赖 exp003、exp004 |

@@ -6,7 +6,7 @@ model: experiments/exp001_tianchi_yolov12n_baseline_1280/weights/best.pt
 epochs: 200
 batch: 8
 imgsz: 1280
-rect: true
+rect: false
 seed: 0
 patience: 30
 close_mosaic: 20

@@ -2,7 +2,7 @@
 
 实验名称：tianchi_yolov12n_aug_1280
 
-实验目的：在 `exp001` 基线权重上验证数据增强和尾部类别增强策略，数据使用 `data_v2.yaml`。
+实验目的：在 `exp001` 基线权重上验证数据增强，并修正训练阶段 `rect=false`，避免 `rect` 导致 `shuffle=False`。
 
 状态：ready
 

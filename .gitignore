@@ -8,6 +8,7 @@ __pycache__/
 
 # Datasets and archives
 data/*.zip
+data/tianchi_transfer_*.tar
 data/tianchi_fabric/*
 !data/tianchi_fabric/data.yaml
 !data/tianchi_fabric/data_v2.yaml
