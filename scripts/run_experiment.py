@@ -147,6 +147,42 @@ def write_marker(exp_dir: Path, name: str, payload: dict) -> None:
     )
 
 
+def write_console(data: bytes) -> None:
+    stream = getattr(sys.stdout, "buffer", None)
+    if stream is not None:
+        stream.write(data)
+        stream.flush()
+    else:
+        sys.stdout.write(data.decode("utf-8", errors="replace"))
+        sys.stdout.flush()
+
+
+def stream_process_output(process: subprocess.Popen, log_path: Path) -> int:
+    with log_path.open("wb") as log:
+        if os.name != "nt":
+            import select
+
+            descriptor = process.stdout.fileno()
+            while True:
+                ready, _, _ = select.select([descriptor], [], [], 0.25)
+                if ready:
+                    data = os.read(descriptor, 8192)
+                    if not data:
+                        break
+                    log.write(data)
+                    log.flush()
+                    write_console(data)
+                elif process.poll() is not None:
+                    break
+        else:
+            for data in process.stdout:
+                log.write(data)
+                log.flush()
+                write_console(data)
+
+    return process.wait()
+
+
 def collect_environment_metadata() -> dict:
     git_commit = None
     try:
@@ -232,18 +268,15 @@ def main() -> int:
     env = os.environ.copy()
     env["PYTHONUNBUFFERED"] = "1"
 
-    exit_code = 0
-    with log_path.open("w", encoding="utf-8") as log:
-        process = subprocess.Popen(
-            command,
-            cwd=ROOT,
-            stdout=log,
-            stderr=subprocess.STDOUT,
-            text=True,
-            bufsize=1,
-            env=env,
-        )
-        exit_code = process.wait()
+    process = subprocess.Popen(
+        command,
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        bufsize=0,
+        env=env,
+    )
+    exit_code = stream_process_output(process, log_path)
 
     (exp_dir / ".running").unlink(missing_ok=True)
     if exit_code != 0:

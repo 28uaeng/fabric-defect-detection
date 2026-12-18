@@ -14,8 +14,8 @@ from scripts import run_experiment as runner
 
 class FakeProcess:
     def __init__(self, stdout, exp_dir):
-        self.stdout = stdout
         self.exp_dir = exp_dir
+        self.stdout = iter([b"fake training output\n"])
 
     def __enter__(self):
         (self.exp_dir / "results.csv").write_text(
@@ -97,11 +97,16 @@ class RunExperimentTests(unittest.TestCase):
                     with patch.object(runner, "parse_args", return_value=Namespace(experiment_id="exp001_test")):
                         with patch.object(runner.subprocess, "Popen", side_effect=fake_popen):
                             with patch.object(runner.subprocess, "run", return_value=Namespace(returncode=0)):
-                                self.assertEqual(runner.main(), 0)
+                                with patch.object(runner.os, "name", "nt"):
+                                    self.assertEqual(runner.main(), 0)
 
             self.assertTrue((exp_dir / ".complete").exists())
             self.assertFalse((exp_dir / ".running").exists())
             self.assertFalse((exp_dir / ".validation_failed").exists())
+            self.assertIn(
+                b"fake training output",
+                (exp_dir / "logs" / "train.log").read_bytes(),
+            )
 
 
 if __name__ == "__main__":
