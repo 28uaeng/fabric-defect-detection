@@ -268,14 +268,24 @@ def main() -> int:
     env = os.environ.copy()
     env["PYTHONUNBUFFERED"] = "1"
 
-    process = subprocess.Popen(
-        command,
-        cwd=ROOT,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        bufsize=0,
-        env=env,
-    )
+    try:
+        process = subprocess.Popen(
+            command,
+            cwd=ROOT,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            bufsize=0,
+            env=env,
+        )
+    except OSError as exc:
+        (exp_dir / ".running").unlink(missing_ok=True)
+        write_marker(
+            exp_dir,
+            ".failed",
+            {"command": command, "exit_code": 127, "error": str(exc)},
+        )
+        print(f"[FAILED] Could not start training command: {exc}")
+        return 127
     exit_code = stream_process_output(process, log_path)
 
     (exp_dir / ".running").unlink(missing_ok=True)

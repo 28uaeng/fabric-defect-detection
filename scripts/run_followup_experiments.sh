@@ -29,6 +29,11 @@ if [[ -z "$PYTHON_BIN" ]]; then
     PYTHON_BIN="python"
   fi
 fi
+export PATH="$(dirname "$PYTHON_BIN"):$PATH"
+if ! command -v yolo >/dev/null 2>&1; then
+  echo "[ERROR] yolo executable not found in PATH: $(dirname "$PYTHON_BIN")"
+  exit 2
+fi
 
 EXP001="experiments/exp001_tianchi_yolov12n_baseline_1280"
 if [[ ! -f "$EXP001/.complete" ]]; then
@@ -72,6 +77,11 @@ echo "[INFO] Project: $ROOT"
 echo "[INFO] Running environment and dataset checks..."
 "$PYTHON_BIN" scripts/check_env.py
 "$PYTHON_BIN" scripts/check_data.py
+
+if [[ "${CHECK_ONLY:-0}" == "1" ]]; then
+  echo "[CHECK] Preflight passed. No experiment was started."
+  exit 0
+fi
 
 run_experiment "exp002_tianchi_yolov12n_aug_1280"
 run_experiment "exp003_tianchi_yolov12n_1536_baseline"

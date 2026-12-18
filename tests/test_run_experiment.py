@@ -108,6 +108,53 @@ class RunExperimentTests(unittest.TestCase):
                 (exp_dir / "logs" / "train.log").read_bytes(),
             )
 
+    def test_start_failure_cleans_running_marker(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            exp_dir = tmp_root / "exp001_test"
+            exp_dir.mkdir()
+            (exp_dir / "config.yaml").write_text(
+                "\n".join(
+                    [
+                        "name: test",
+                        "type: yolo",
+                        "data: data.yaml",
+                        "model: model.pt",
+                        "epochs: 1",
+                        "batch: 1",
+                        "imgsz: 640",
+                        "seed: 0",
+                        "patience: 1",
+                        "close_mosaic: 1",
+                        "device: -1",
+                        "workers: 0",
+                        "exist_ok: false",
+                        "depends_on: []",
+                        "required_outputs:",
+                        "  - results.csv",
+                    ]
+                ),
+                encoding="utf-8",
+            )
+
+            with patch.object(runner, "EXPERIMENTS_DIR", tmp_root):
+                with patch.object(runner, "ROOT", tmp_root):
+                    with patch.object(
+                        runner,
+                        "parse_args",
+                        return_value=Namespace(experiment_id="exp001_test"),
+                    ):
+                        with patch.object(
+                            runner.subprocess,
+                            "Popen",
+                            side_effect=FileNotFoundError("yolo"),
+                        ):
+                            self.assertEqual(runner.main(), 127)
+
+            self.assertFalse((exp_dir / ".running").exists())
+            self.assertTrue((exp_dir / ".failed").exists())
+            self.assertFalse((exp_dir / ".complete").exists())
+
 
 if __name__ == "__main__":
     unittest.main()
