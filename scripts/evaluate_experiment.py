@@ -182,7 +182,7 @@ def parse_box_metrics(
 ) -> tuple[dict, dict[int, dict]]:
     box = result.box
     ap_class_index = [int(value) for value in box.ap_class_index]
-    names = box.names
+    names = getattr(result, "names", {}) or {}
     ap50 = [float(value) for value in box.ap50]
     ap50_95 = [float(value) for value in box.ap]
     precision = [float(value) for value in box.p]
@@ -193,7 +193,7 @@ def parse_box_metrics(
     for position, class_id in enumerate(ap_class_index):
         per_class[class_id] = {
             "class_id": class_id,
-            "name": str(names[class_id]),
+            "name": str(names.get(class_id, str(class_id))),
             "val_boxes": val_class_counts.get(class_id, 0),
             "AP50": ap50[position],
             "AP50_95": ap50_95[position],

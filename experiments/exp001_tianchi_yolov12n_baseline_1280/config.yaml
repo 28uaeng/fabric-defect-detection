@@ -19,7 +19,6 @@ depends_on: []
 required_outputs:
   - results.csv
   - results.png
-  - confusion_matrix.png
   - weights/best.pt
   - weights/last.pt
 
