@@ -31,6 +31,21 @@ runs/
 # Experiment weight files
 experiments/*/weights/*
 
+# Generated YOLO experiment artifacts
+experiments/*/args.yaml
+experiments/*/command.sh
+experiments/*/.complete
+experiments/*/.running
+experiments/*/.failed
+experiments/*/.validation_failed
+experiments/*/.evaluation_failed
+experiments/*/events.out.tfevents.*
+experiments/*/*.png
+experiments/*/*.jpg
+experiments/*/eval/
+experiments/*/validation_report.txt
+experiments/*/validation_report.json
+
 # IDE and OS files
 .idea/
 .vscode/
