@@ -1,0 +1,35 @@
+name: tianchi_yolov12n_1536_aug_lowlr
+type: yolo
+
+data: data/tianchi_fabric/data_v2.yaml
+model: experiments/exp003_tianchi_yolov12n_1536_baseline/weights/best.pt
+epochs: 150
+batch: 4
+imgsz: 1536
+rect: false
+seed: 0
+patience: 30
+close_mosaic: 10
+device: 0
+workers: 8
+exist_ok: false
+
+optimizer: SGD
+lr0: 0.001
+lrf: 0.01
+cos_lr: true
+warmup_epochs: 3
+
+mosaic: 1.0
+mixup: 0.0
+copy_paste: 0.05
+auto_augment: randaugment
+
+depends_on:
+  - exp003_tianchi_yolov12n_1536_baseline
+
+required_outputs:
+  - results.csv
+  - results.png
+  - weights/best.pt
+  - weights/last.pt

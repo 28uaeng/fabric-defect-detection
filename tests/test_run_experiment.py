@@ -49,9 +49,17 @@ class RunExperimentTests(unittest.TestCase):
             "workers": 1,
             "rect": True,
             "exist_ok": False,
+            "optimizer": "SGD",
+            "lr0": 0.001,
+            "cos_lr": True,
+            "warmup_epochs": 3,
         }
         command = runner.build_command(config, "exp_test")
         self.assertIn("exist_ok=True", command)
+        self.assertIn("optimizer=SGD", command)
+        self.assertIn("lr0=0.001", command)
+        self.assertIn("cos_lr=True", command)
+        self.assertIn("warmup_epochs=3", command)
         self.assertIn("name=exp_test", command)
         self.assertIn("project=experiments", command)
         self.assertNotIn("name=exp_test2", command)
