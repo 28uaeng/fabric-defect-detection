@@ -1,0 +1,1226 @@
+{
+  "dataset": {
+    "images": 1915,
+    "image_width": 2446,
+    "image_height": 1000,
+    "ground_truth_cross_class_overlap": {
+      "iou_threshold": 0.4,
+      "cross_class_pairs": 2,
+      "images_with_cross_class_overlap": 2,
+      "image_ids": [
+        "1a2755ba2f40d9781248089113",
+        "2e2a3246920d68501248089384"
+      ],
+      "max_iou": 0.6286136651902291,
+      "class_pairs": [
+        {
+          "class_a": 19,
+          "class_a_name": "百脚",
+          "class_b": 30,
+          "class_b_name": "花板跳",
+          "count": 2
+        }
+      ],
+      "pairs": [
+        {
+          "image_id": "2e2a3246920d68501248089384",
+          "class_a": 19,
+          "class_a_name": "百脚",
+          "class_b": 30,
+          "class_b_name": "花板跳",
+          "iou": 0.6286136651902291
+        },
+        {
+          "image_id": "1a2755ba2f40d9781248089113",
+          "class_a": 19,
+          "class_a_name": "百脚",
+          "class_b": 30,
+          "class_b_name": "花板跳",
+          "iou": 0.5957828706245388
+        }
+      ]
+    }
+  },
+  "experiments": [
+    {
+      "experiment_id": "exp002_tianchi_yolov12n_aug_1280",
+      "policies": [
+        {
+          "policy": "agnostic",
+          "thresholds": {
+            "confidence": 0.16,
+            "nms_iou": 0.4,
+            "high_confidence": 0.5,
+            "weak_confidence": 0.25
+          },
+          "candidates_at_confidence": 2957,
+          "baseline_class_aware": {
+            "true_positives": 1400,
+            "predictions": 2957,
+            "ground_truth": 2828,
+            "false_positives": 1557,
+            "false_negatives": 1428,
+            "precision": 0.4734528238079134,
+            "recall": 0.49504950495049505,
+            "f1": 0.4840103716508211
+          },
+          "after_nms": {
+            "true_positives": 1283,
+            "predictions": 2228,
+            "ground_truth": 2828,
+            "false_positives": 945,
+            "false_negatives": 1545,
+            "precision": 0.5758527827648114,
+            "recall": 0.45367751060820366,
+            "f1": 0.5075158227848101
+          },
+          "net_true_positive_delta": -117,
+          "suppressed": {
+            "same_class": 412,
+            "cross_class": 317
+          },
+          "baseline_matched_true_positives_lost": {
+            "same_class": 25,
+            "cross_class": 94,
+            "distinct_ids": 119,
+            "on_ground_truth_cross_overlap_images": 1
+          },
+          "top_cross_class_suppressions": [
+            {
+              "dropped_class_id": 0,
+              "dropped_class_name": "三丝",
+              "kept_class_id": 28,
+              "kept_class_name": "结头",
+              "count": 41
+            },
+            {
+              "dropped_class_id": 28,
+              "dropped_class_name": "结头",
+              "kept_class_id": 0,
+              "kept_class_name": "三丝",
+              "count": 37
+            },
+            {
+              "dropped_class_id": 28,
+              "dropped_class_name": "结头",
+              "kept_class_id": 6,
+              "kept_class_name": "整经结",
+              "count": 31
+            },
+            {
+              "dropped_class_id": 6,
+              "dropped_class_name": "整经结",
+              "kept_class_id": 28,
+              "kept_class_name": "结头",
+              "count": 27
+            },
+            {
+              "dropped_class_id": 27,
+              "dropped_class_name": "纬缩",
+              "kept_class_id": 25,
+              "kept_class_name": "粗维",
+              "count": 26
+            },
+            {
+              "dropped_class_id": 9,
+              "dropped_class_name": "星跳",
+              "kept_class_id": 31,
+              "kept_class_name": "跳纱",
+              "count": 15
+            },
+            {
+              "dropped_class_id": 25,
+              "dropped_class_name": "粗维",
+              "kept_class_id": 27,
+              "kept_class_name": "纬缩",
+              "count": 14
+            },
+            {
+              "dropped_class_id": 28,
+              "dropped_class_name": "结头",
+              "kept_class_id": 25,
+              "kept_class_name": "粗维",
+              "count": 7
+            },
+            {
+              "dropped_class_id": 28,
+              "dropped_class_name": "结头",
+              "kept_class_id": 20,
+              "kept_class_name": "破洞",
+              "count": 6
+            },
+            {
+              "dropped_class_id": 20,
+              "dropped_class_name": "破洞",
+              "kept_class_id": 28,
+              "kept_class_name": "结头",
+              "count": 6
+            }
+          ],
+          "lost_true_positive_examples": [
+            {
+              "image_id": "0326a2edadfd21a61440344921",
+              "class_id": 6,
+              "class_name": "整经结",
+              "score": 0.19051,
+              "cause": "cross_class",
+              "kept_classes": [
+                28
+              ]
+            },
+            {
+              "image_id": "0fd06e577445b1d10836163122",
+              "class_id": 0,
+              "class_name": "三丝",
+              "score": 0.30465,
+              "cause": "cross_class",
+              "kept_classes": [
+                28
+              ]
+            },
+            {
+              "image_id": "1064d7a9541b2b801331206193",
+              "class_id": 28,
+              "class_name": "结头",
+              "score": 0.29408,
+              "cause": "cross_class",
+              "kept_classes": [
+                0
+              ]
+            },
+            {
+              "image_id": "125fcdd5bcffd2c21418284411",
+              "class_id": 19,
+              "class_name": "百脚",
+              "score": 0.21308,
+              "cause": "cross_class",
+              "kept_classes": [
+                3
+              ]
+            },
+            {
+              "image_id": "15198839d54c5b9a1003198974",
+              "class_id": 9,
+              "class_name": "星跳",
+              "score": 0.19982,
+              "cause": "cross_class",
+              "kept_classes": [
+                31
+              ]
+            },
+            {
+              "image_id": "18f5c0f415e236150941066554",
+              "class_id": 31,
+              "class_name": "跳纱",
+              "score": 0.27532,
+              "cause": "cross_class",
+              "kept_classes": [
+                9
+              ]
+            },
+            {
+              "image_id": "1a2755ba2f40d9781248089113",
+              "class_id": 19,
+              "class_name": "百脚",
+              "score": 0.18877,
+              "cause": "cross_class",
+              "kept_classes": [
+                30
+              ]
+            },
+            {
+              "image_id": "1aed88c6649169ce1409134635",
+              "class_id": 28,
+              "class_name": "结头",
+              "score": 0.20492,
+              "cause": "cross_class",
+              "kept_classes": [
+                25
+              ]
+            },
+            {
+              "image_id": "1e11f7c08052aa421001576904",
+              "class_id": 0,
+              "class_name": "三丝",
+              "score": 0.17996,
+              "cause": "cross_class",
+              "kept_classes": [
+                28
+              ]
+            },
+            {
+              "image_id": "1e8ce2d03e4549491444105195",
+              "class_id": 5,
+              "class_name": "吊经",
+              "score": 0.18655,
+              "cause": "cross_class",
+              "kept_classes": [
+                8
+              ]
+            },
+            {
+              "image_id": "23235bf1568eccdf1510425771",
+              "class_id": 25,
+              "class_name": "粗维",
+              "score": 0.19757,
+              "cause": "cross_class",
+              "kept_classes": [
+                27
+              ]
+            },
+            {
+              "image_id": "23f3aa59e99006d00854427701",
+              "class_id": 32,
+              "class_name": "跳花",
+              "score": 0.19639,
+              "cause": "cross_class",
+              "kept_classes": [
+                9
+              ]
+            },
+            {
+              "image_id": "2603ce048783a6750816492844",
+              "class_id": 28,
+              "class_name": "结头",
+              "score": 0.22698,
+              "cause": "cross_class",
+              "kept_classes": [
+                6
+              ]
+            },
+            {
+              "image_id": "2789f8e8def1fae51259582611",
+              "class_id": 19,
+              "class_name": "百脚",
+              "score": 0.22095,
+              "cause": "cross_class",
+              "kept_classes": [
+                3
+              ]
+            },
+            {
+              "image_id": "3209e45f1b0aa01f0927024663",
+              "class_id": 0,
+              "class_name": "三丝",
+              "score": 0.22376,
+              "cause": "cross_class",
+              "kept_classes": [
+                28
+              ]
+            },
+            {
+              "image_id": "3331e866f3862abf1543541933",
+              "class_id": 28,
+              "class_name": "结头",
+              "score": 0.21263,
+              "cause": "cross_class",
+              "kept_classes": [
+                0
+              ]
+            },
+            {
+              "image_id": "393ace1a7297211f1301376396",
+              "class_id": 28,
+              "class_name": "结头",
+              "score": 0.17397,
+              "cause": "cross_class",
+              "kept_classes": [
+                0
+              ]
+            },
+            {
+              "image_id": "3a4014a3b512e5f90902055043",
+              "class_id": 28,
+              "class_name": "结头",
+              "score": 0.21722,
+              "cause": "cross_class",
+              "kept_classes": [
+                20
+              ]
+            },
+            {
+              "image_id": "3b255d01229f222c0843298142",
+              "class_id": 0,
+              "class_name": "三丝",
+              "score": 0.18058,
+              "cause": "cross_class",
+              "kept_classes": [
+                28
+              ]
+            },
+            {
+              "image_id": "483a4c3d6345b7391040084184",
+              "class_id": 14,
+              "class_name": "污渍",
+              "score": 0.21095,
+              "cause": "cross_class",
+              "kept_classes": [
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "policy": "guarded_conflict",
+          "thresholds": {
+            "confidence": 0.16,
+            "nms_iou": 0.4,
+            "high_confidence": 0.5,
+            "weak_confidence": 0.25
+          },
+          "candidates_at_confidence": 2957,
+          "baseline_class_aware": {
+            "true_positives": 1400,
+            "predictions": 2957,
+            "ground_truth": 2828,
+            "false_positives": 1557,
+            "false_negatives": 1428,
+            "precision": 0.4734528238079134,
+            "recall": 0.49504950495049505,
+            "f1": 0.4840103716508211
+          },
+          "after_nms": {
+            "true_positives": 1370,
+            "predictions": 2505,
+            "ground_truth": 2828,
+            "false_positives": 1135,
+            "false_negatives": 1458,
+            "precision": 0.5469061876247505,
+            "recall": 0.48444130127298446,
+            "f1": 0.5137821113819614
+          },
+          "net_true_positive_delta": -30,
+          "suppressed": {
+            "same_class": 422,
+            "cross_class": 30
+          },
+          "baseline_matched_true_positives_lost": {
+            "same_class": 25,
+            "cross_class": 7,
+            "distinct_ids": 32,
+            "on_ground_truth_cross_overlap_images": 1
+          },
+          "top_cross_class_suppressions": [
+            {
+              "dropped_class_id": 9,
+              "dropped_class_name": "星跳",
+              "kept_class_id": 31,
+              "kept_class_name": "跳纱",
+              "count": 6
+            },
+            {
+              "dropped_class_id": 28,
+              "dropped_class_name": "结头",
+              "kept_class_id": 0,
+              "kept_class_name": "三丝",
+              "count": 5
+            },
+            {
+              "dropped_class_id": 28,
+              "dropped_class_name": "结头",
+              "kept_class_id": 25,
+              "kept_class_name": "粗维",
+              "count": 3
+            },
+            {
+              "dropped_class_id": 28,
+              "dropped_class_name": "结头",
+              "kept_class_id": 20,
+              "kept_class_name": "破洞",
+              "count": 3
+            },
+            {
+              "dropped_class_id": 12,
+              "dropped_class_name": "毛粒",
+              "kept_class_id": 14,
+              "kept_class_name": "污渍",
+              "count": 2
+            },
+            {
+              "dropped_class_id": 11,
+              "dropped_class_name": "死皱",
+              "kept_class_id": 33,
+              "kept_class_name": "轧痕",
+              "count": 2
+            },
+            {
+              "dropped_class_id": 19,
+              "dropped_class_name": "百脚",
+              "kept_class_id": 30,
+              "kept_class_name": "花板跳",
+              "count": 1
+            },
+            {
+              "dropped_class_id": 10,
+              "dropped_class_name": "松经",
+              "kept_class_id": 2,
+              "kept_class_name": "修痕",
+              "count": 1
+            },
+            {
+              "dropped_class_id": 10,
+              "dropped_class_name": "松经",
+              "kept_class_id": 32,
+              "kept_class_name": "跳花",
+              "count": 1
+            },
+            {
+              "dropped_class_id": 14,
+              "dropped_class_name": "污渍",
+              "kept_class_id": 15,
+              "kept_class_name": "油渍",
+              "count": 1
+            }
+          ],
+          "lost_true_positive_examples": [
+            {
+              "image_id": "1a2755ba2f40d9781248089113",
+              "class_id": 19,
+              "class_name": "百脚",
+              "score": 0.18877,
+              "cause": "cross_class",
+              "kept_classes": [
+                30
+              ]
+            },
+            {
+              "image_id": "3a4014a3b512e5f90902055043",
+              "class_id": 28,
+              "class_name": "结头",
+              "score": 0.21722,
+              "cause": "cross_class",
+              "kept_classes": [
+                20
+              ]
+            },
+            {
+              "image_id": "7dacce3b6680666c0837350715",
+              "class_id": 11,
+              "class_name": "死皱",
+              "score": 0.16412,
+              "cause": "cross_class",
+              "kept_classes": [
+                33
+              ]
+            },
+            {
+              "image_id": "8c21f3f9bbe82be10842156464",
+              "class_id": 28,
+              "class_name": "结头",
+              "score": 0.18242,
+              "cause": "cross_class",
+              "kept_classes": [
+                20
+              ]
+            },
+            {
+              "image_id": "b8d7e8d0c9d95e3a1228502343",
+              "class_id": 10,
+              "class_name": "松经",
+              "score": 0.19617,
+              "cause": "cross_class",
+              "kept_classes": [
+                24
+              ]
+            },
+            {
+              "image_id": "e286f6a7201909011458321931",
+              "class_id": 11,
+              "class_name": "死皱",
+              "score": 0.24653,
+              "cause": "cross_class",
+              "kept_classes": [
+                33
+              ]
+            },
+            {
+              "image_id": "fc695fbc16a66da81521048643",
+              "class_id": 28,
+              "class_name": "结头",
+              "score": 0.19065,
+              "cause": "cross_class",
+              "kept_classes": [
+                6
+              ]
+            },
+            {
+              "image_id": "02fb059b8ee9f1b01232425702",
+              "class_id": 9,
+              "class_name": "星跳",
+              "score": 0.23545,
+              "cause": "same_class"
+            },
+            {
+              "image_id": "072edbd6cbdf71601535103113",
+              "class_id": 9,
+              "class_name": "星跳",
+              "score": 0.33046,
+              "cause": "same_class"
+            },
+            {
+              "image_id": "1ce9a43ce7b28b460835580591",
+              "class_id": 28,
+              "class_name": "结头",
+              "score": 0.19938,
+              "cause": "same_class"
+            },
+            {
+              "image_id": "1da7567e93c833be1502548843",
+              "class_id": 28,
+              "class_name": "结头",
+              "score": 0.18012,
+              "cause": "same_class"
+            },
+            {
+              "image_id": "1eb12b715ce6cc500957395861",
+              "class_id": 27,
+              "class_name": "纬缩",
+              "score": 0.3235,
+              "cause": "same_class"
+            },
+            {
+              "image_id": "270fafbb26eb39660838183101",
+              "class_id": 6,
+              "class_name": "整经结",
+              "score": 0.19916,
+              "cause": "same_class"
+            },
+            {
+              "image_id": "2e1c7253db9d24810832229955",
+              "class_id": 26,
+              "class_name": "纬纱不良",
+              "score": 0.412,
+              "cause": "same_class"
+            },
+            {
+              "image_id": "3169a1af5e867e121513579036",
+              "class_id": 16,
+              "class_name": "浆斑",
+              "score": 0.39465,
+              "cause": "same_class"
+            },
+            {
+              "image_id": "3447af043e7a34fb0830417192",
+              "class_id": 7,
+              "class_name": "断氨纶",
+              "score": 0.16207,
+              "cause": "same_class"
+            },
+            {
+              "image_id": "3b7225db8bf134961457229623",
+              "class_id": 28,
+              "class_name": "结头",
+              "score": 0.25431,
+              "cause": "same_class"
+            },
+            {
+              "image_id": "44e4e0da730ce9111453028972",
+              "class_id": 24,
+              "class_name": "粗经",
+              "score": 0.29645,
+              "cause": "same_class"
+            },
+            {
+              "image_id": "4c0e849e9fcd8d2e0814203202",
+              "class_id": 7,
+              "class_name": "断氨纶",
+              "score": 0.22001,
+              "cause": "same_class"
+            },
+            {
+              "image_id": "4f13df8c6bffb89f1226249515",
+              "class_id": 19,
+              "class_name": "百脚",
+              "score": 0.53154,
+              "cause": "same_class"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "experiment_id": "exp009_tianchi_yolov12n_balclass_1280",
+      "policies": [
+        {
+          "policy": "agnostic",
+          "thresholds": {
+            "confidence": 0.16,
+            "nms_iou": 0.4,
+            "high_confidence": 0.5,
+            "weak_confidence": 0.25
+          },
+          "candidates_at_confidence": 3006,
+          "baseline_class_aware": {
+            "true_positives": 1383,
+            "predictions": 3006,
+            "ground_truth": 2828,
+            "false_positives": 1623,
+            "false_negatives": 1445,
+            "precision": 0.4600798403193613,
+            "recall": 0.489038189533239,
+            "f1": 0.4741172437435721
+          },
+          "after_nms": {
+            "true_positives": 1268,
+            "predictions": 2251,
+            "ground_truth": 2828,
+            "false_positives": 983,
+            "false_negatives": 1560,
+            "precision": 0.5633051976899156,
+            "recall": 0.44837340876944837,
+            "f1": 0.4993108879700729
+          },
+          "net_true_positive_delta": -115,
+          "suppressed": {
+            "same_class": 413,
+            "cross_class": 342
+          },
+          "baseline_matched_true_positives_lost": {
+            "same_class": 29,
+            "cross_class": 88,
+            "distinct_ids": 117,
+            "on_ground_truth_cross_overlap_images": 0
+          },
+          "top_cross_class_suppressions": [
+            {
+              "dropped_class_id": 28,
+              "dropped_class_name": "结头",
+              "kept_class_id": 0,
+              "kept_class_name": "三丝",
+              "count": 39
+            },
+            {
+              "dropped_class_id": 0,
+              "dropped_class_name": "三丝",
+              "kept_class_id": 28,
+              "kept_class_name": "结头",
+              "count": 38
+            },
+            {
+              "dropped_class_id": 28,
+              "dropped_class_name": "结头",
+              "kept_class_id": 6,
+              "kept_class_name": "整经结",
+              "count": 35
+            },
+            {
+              "dropped_class_id": 27,
+              "dropped_class_name": "纬缩",
+              "kept_class_id": 25,
+              "kept_class_name": "粗维",
+              "count": 27
+            },
+            {
+              "dropped_class_id": 6,
+              "dropped_class_name": "整经结",
+              "kept_class_id": 28,
+              "kept_class_name": "结头",
+              "count": 26
+            },
+            {
+              "dropped_class_id": 25,
+              "dropped_class_name": "粗维",
+              "kept_class_id": 27,
+              "kept_class_name": "纬缩",
+              "count": 24
+            },
+            {
+              "dropped_class_id": 9,
+              "dropped_class_name": "星跳",
+              "kept_class_id": 31,
+              "kept_class_name": "跳纱",
+              "count": 13
+            },
+            {
+              "dropped_class_id": 28,
+              "dropped_class_name": "结头",
+              "kept_class_id": 20,
+              "kept_class_name": "破洞",
+              "count": 11
+            },
+            {
+              "dropped_class_id": 8,
+              "dropped_class_name": "断经",
+              "kept_class_id": 10,
+              "kept_class_name": "松经",
+              "count": 8
+            },
+            {
+              "dropped_class_id": 31,
+              "dropped_class_name": "跳纱",
+              "kept_class_id": 9,
+              "kept_class_name": "星跳",
+              "count": 7
+            }
+          ],
+          "lost_true_positive_examples": [
+            {
+              "image_id": "014eb51c888c119b1525150343",
+              "class_id": 28,
+              "class_name": "结头",
+              "score": 0.16891,
+              "cause": "cross_class",
+              "kept_classes": [
+                6
+              ]
+            },
+            {
+              "image_id": "067fa85241f23d131646022494",
+              "class_id": 10,
+              "class_name": "松经",
+              "score": 0.19993,
+              "cause": "cross_class",
+              "kept_classes": [
+                5
+              ]
+            },
+            {
+              "image_id": "0a7f7a214117368b1002390864",
+              "class_id": 9,
+              "class_name": "星跳",
+              "score": 0.25769,
+              "cause": "cross_class",
+              "kept_classes": [
+                31
+              ]
+            },
+            {
+              "image_id": "0fd06e577445b1d10836163122",
+              "class_id": 0,
+              "class_name": "三丝",
+              "score": 0.38517,
+              "cause": "cross_class",
+              "kept_classes": [
+                28
+              ]
+            },
+            {
+              "image_id": "11060aaaacf174831005344235",
+              "class_id": 31,
+              "class_name": "跳纱",
+              "score": 0.20493,
+              "cause": "cross_class",
+              "kept_classes": [
+                9
+              ]
+            },
+            {
+              "image_id": "1be4ae060f54ca170926418785",
+              "class_id": 33,
+              "class_name": "轧痕",
+              "score": 0.17132,
+              "cause": "cross_class",
+              "kept_classes": [
+                11
+              ]
+            },
+            {
+              "image_id": "1e11f7c08052aa421001576904",
+              "class_id": 0,
+              "class_name": "三丝",
+              "score": 0.16694,
+              "cause": "cross_class",
+              "kept_classes": [
+                28
+              ]
+            },
+            {
+              "image_id": "1e8ce2d03e4549491444105195",
+              "class_id": 5,
+              "class_name": "吊经",
+              "score": 0.27374,
+              "cause": "cross_class",
+              "kept_classes": [
+                8
+              ]
+            },
+            {
+              "image_id": "23235bf1568eccdf1510425771",
+              "class_id": 25,
+              "class_name": "粗维",
+              "score": 0.19157,
+              "cause": "cross_class",
+              "kept_classes": [
+                27
+              ]
+            },
+            {
+              "image_id": "240b05a8f6455b7b0854333224",
+              "class_id": 22,
+              "class_name": "稀密档",
+              "score": 0.19368,
+              "cause": "cross_class",
+              "kept_classes": [
+                19
+              ]
+            },
+            {
+              "image_id": "2603ce048783a6750816492844",
+              "class_id": 28,
+              "class_name": "结头",
+              "score": 0.16304,
+              "cause": "cross_class",
+              "kept_classes": [
+                6
+              ]
+            },
+            {
+              "image_id": "2789f8e8def1fae51259582611",
+              "class_id": 19,
+              "class_name": "百脚",
+              "score": 0.21067,
+              "cause": "cross_class",
+              "kept_classes": [
+                3
+              ]
+            },
+            {
+              "image_id": "3209e45f1b0aa01f0927024663",
+              "class_id": 0,
+              "class_name": "三丝",
+              "score": 0.16682,
+              "cause": "cross_class",
+              "kept_classes": [
+                28
+              ]
+            },
+            {
+              "image_id": "3209e45f1b0aa01f0927024663",
+              "class_id": 10,
+              "class_name": "松经",
+              "score": 0.36402,
+              "cause": "cross_class",
+              "kept_classes": [
+                24
+              ]
+            },
+            {
+              "image_id": "34492a198e2c1bc60926184492",
+              "class_id": 22,
+              "class_name": "稀密档",
+              "score": 0.18192,
+              "cause": "cross_class",
+              "kept_classes": [
+                19
+              ]
+            },
+            {
+              "image_id": "355a6157eabb65660906136165",
+              "class_id": 6,
+              "class_name": "整经结",
+              "score": 0.207,
+              "cause": "cross_class",
+              "kept_classes": [
+                28
+              ]
+            },
+            {
+              "image_id": "391020eb1cbd3ac01453029785",
+              "class_id": 0,
+              "class_name": "三丝",
+              "score": 0.21661,
+              "cause": "cross_class",
+              "kept_classes": [
+                28
+              ]
+            },
+            {
+              "image_id": "3b255d01229f222c0843298142",
+              "class_id": 0,
+              "class_name": "三丝",
+              "score": 0.22119,
+              "cause": "cross_class",
+              "kept_classes": [
+                28
+              ]
+            },
+            {
+              "image_id": "3b255d01229f222c0843298142",
+              "class_id": 0,
+              "class_name": "三丝",
+              "score": 0.16022,
+              "cause": "cross_class",
+              "kept_classes": [
+                28
+              ]
+            },
+            {
+              "image_id": "3d9348c9b730b1d81259010724",
+              "class_id": 5,
+              "class_name": "吊经",
+              "score": 0.16738,
+              "cause": "cross_class",
+              "kept_classes": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "policy": "guarded_conflict",
+          "thresholds": {
+            "confidence": 0.16,
+            "nms_iou": 0.4,
+            "high_confidence": 0.5,
+            "weak_confidence": 0.25
+          },
+          "candidates_at_confidence": 3006,
+          "baseline_class_aware": {
+            "true_positives": 1383,
+            "predictions": 3006,
+            "ground_truth": 2828,
+            "false_positives": 1623,
+            "false_negatives": 1445,
+            "precision": 0.4600798403193613,
+            "recall": 0.489038189533239,
+            "f1": 0.4741172437435721
+          },
+          "after_nms": {
+            "true_positives": 1353,
+            "predictions": 2545,
+            "ground_truth": 2828,
+            "false_positives": 1192,
+            "false_negatives": 1475,
+            "precision": 0.5316306483300589,
+            "recall": 0.47842998585572843,
+            "f1": 0.5036292573981016
+          },
+          "net_true_positive_delta": -30,
+          "suppressed": {
+            "same_class": 424,
+            "cross_class": 37
+          },
+          "baseline_matched_true_positives_lost": {
+            "same_class": 29,
+            "cross_class": 3,
+            "distinct_ids": 32,
+            "on_ground_truth_cross_overlap_images": 0
+          },
+          "top_cross_class_suppressions": [
+            {
+              "dropped_class_id": 0,
+              "dropped_class_name": "三丝",
+              "kept_class_id": 28,
+              "kept_class_name": "结头",
+              "count": 5
+            },
+            {
+              "dropped_class_id": 9,
+              "dropped_class_name": "星跳",
+              "kept_class_id": 31,
+              "kept_class_name": "跳纱",
+              "count": 4
+            },
+            {
+              "dropped_class_id": 28,
+              "dropped_class_name": "结头",
+              "kept_class_id": 0,
+              "kept_class_name": "三丝",
+              "count": 4
+            },
+            {
+              "dropped_class_id": 28,
+              "dropped_class_name": "结头",
+              "kept_class_id": 6,
+              "kept_class_name": "整经结",
+              "count": 3
+            },
+            {
+              "dropped_class_id": 28,
+              "dropped_class_name": "结头",
+              "kept_class_id": 20,
+              "kept_class_name": "破洞",
+              "count": 3
+            },
+            {
+              "dropped_class_id": 10,
+              "dropped_class_name": "松经",
+              "kept_class_id": 8,
+              "kept_class_name": "断经",
+              "count": 2
+            },
+            {
+              "dropped_class_id": 2,
+              "dropped_class_name": "修痕",
+              "kept_class_id": 24,
+              "kept_class_name": "粗经",
+              "count": 2
+            },
+            {
+              "dropped_class_id": 0,
+              "dropped_class_name": "三丝",
+              "kept_class_id": 20,
+              "kept_class_name": "破洞",
+              "count": 1
+            },
+            {
+              "dropped_class_id": 18,
+              "dropped_class_name": "烧毛痕",
+              "kept_class_id": 21,
+              "kept_class_name": "磨痕",
+              "count": 1
+            },
+            {
+              "dropped_class_id": 6,
+              "dropped_class_name": "整经结",
+              "kept_class_id": 28,
+              "kept_class_name": "结头",
+              "count": 1
+            }
+          ],
+          "lost_true_positive_examples": [
+            {
+              "image_id": "8dcecdd2e8f55c980823045036",
+              "class_id": 0,
+              "class_name": "三丝",
+              "score": 0.2316,
+              "cause": "cross_class",
+              "kept_classes": [
+                28
+              ]
+            },
+            {
+              "image_id": "ce27239201062fe81452326113",
+              "class_id": 0,
+              "class_name": "三丝",
+              "score": 0.1907,
+              "cause": "cross_class",
+              "kept_classes": [
+                28
+              ]
+            },
+            {
+              "image_id": "fc695fbc16a66da81521048643",
+              "class_id": 28,
+              "class_name": "结头",
+              "score": 0.2147,
+              "cause": "cross_class",
+              "kept_classes": [
+                6
+              ]
+            },
+            {
+              "image_id": "17440e0d8452fa591446221495",
+              "class_id": 8,
+              "class_name": "断经",
+              "score": 0.2268,
+              "cause": "same_class"
+            },
+            {
+              "image_id": "3485fbb7afc96d861305091536",
+              "class_id": 5,
+              "class_name": "吊经",
+              "score": 0.17331,
+              "cause": "same_class"
+            },
+            {
+              "image_id": "391020eb1cbd3ac01453029785",
+              "class_id": 25,
+              "class_name": "粗维",
+              "score": 0.1715,
+              "cause": "same_class"
+            },
+            {
+              "image_id": "44b5ca9753879a261229428606",
+              "class_id": 0,
+              "class_name": "三丝",
+              "score": 0.2378,
+              "cause": "same_class"
+            },
+            {
+              "image_id": "45da8659656cb3681604193305",
+              "class_id": 9,
+              "class_name": "星跳",
+              "score": 0.2493,
+              "cause": "same_class"
+            },
+            {
+              "image_id": "4a63fbb16d79ffb40935302463",
+              "class_id": 28,
+              "class_name": "结头",
+              "score": 0.29731,
+              "cause": "same_class"
+            },
+            {
+              "image_id": "4c0e849e9fcd8d2e0814203202",
+              "class_id": 7,
+              "class_name": "断氨纶",
+              "score": 0.34753,
+              "cause": "same_class"
+            },
+            {
+              "image_id": "4f13df8c6bffb89f1226249515",
+              "class_id": 19,
+              "class_name": "百脚",
+              "score": 0.22734,
+              "cause": "same_class"
+            },
+            {
+              "image_id": "536436a56daaf7e20842030232",
+              "class_id": 10,
+              "class_name": "松经",
+              "score": 0.23934,
+              "cause": "same_class"
+            },
+            {
+              "image_id": "54cf65801a09b7640821317522",
+              "class_id": 0,
+              "class_name": "三丝",
+              "score": 0.2057,
+              "cause": "same_class"
+            },
+            {
+              "image_id": "5b8590927653188d1331360851",
+              "class_id": 9,
+              "class_name": "星跳",
+              "score": 0.4323,
+              "cause": "same_class"
+            },
+            {
+              "image_id": "643d36bb775bf9cf0830416921",
+              "class_id": 17,
+              "class_name": "浪纹档",
+              "score": 0.18849,
+              "cause": "same_class"
+            },
+            {
+              "image_id": "6af355c6edcf8ea21015479945",
+              "class_id": 33,
+              "class_name": "轧痕",
+              "score": 0.22068,
+              "cause": "same_class"
+            },
+            {
+              "image_id": "71c0f1a141cd61e31533540871",
+              "class_id": 19,
+              "class_name": "百脚",
+              "score": 0.37701,
+              "cause": "same_class"
+            },
+            {
+              "image_id": "75c23c7416f381d50814203985",
+              "class_id": 7,
+              "class_name": "断氨纶",
+              "score": 0.20396,
+              "cause": "same_class"
+            },
+            {
+              "image_id": "76095102956335c71306208875",
+              "class_id": 10,
+              "class_name": "松经",
+              "score": 0.17696,
+              "cause": "same_class"
+            },
+            {
+              "image_id": "7b669c8e0050c6180802251806",
+              "class_id": 16,
+              "class_name": "浆斑",
+              "score": 0.17374,
+              "cause": "same_class"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

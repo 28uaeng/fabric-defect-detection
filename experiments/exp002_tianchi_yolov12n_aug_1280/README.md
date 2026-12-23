@@ -34,3 +34,16 @@ python scripts/run_experiment.py exp002_tianchi_yolov12n_aug_1280
 
 这是目前三项实验中整体效果最好的一组。
 
+## 部署后处理
+
+完整验证集和 5 折交叉验证选择 `conf=0.16`、`iou=0.4`。但原生
+`agnostic_nms=True` 会额外压掉 94 个原本匹配正确的跨类别真阳性，因此不能直接用于部署。
+
+更保守的 `guarded_conflict` 规则只在“高置信框 `>=0.50` 抑制高度重叠的弱框 `<=0.25`”
+时允许跨类别抑制，其余重叠保留。固定阈值 F1 为 `0.5138`，Precision 为 `0.5469`，
+Recall 为 `0.4844`，5 折均选择同一组 `conf` 与 IoU。该规则不是 Ultralytics 原生参数，
+仍需接入自定义预测器并在独立测试集上确认。标准 mAP 评估继续使用类别感知 NMS 和低置信度。
+
+候选参数和审计结果记录在 [postprocess_recommendation.json](./postprocess_recommendation.json)，
+分析过程见 [错误分析与后处理结论](../../docs/错误分析与后处理结论.md)。
+

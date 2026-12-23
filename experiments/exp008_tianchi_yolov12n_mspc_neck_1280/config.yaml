@@ -1,0 +1,32 @@
+name: tianchi_yolov12n_mspc_neck_1280
+type: yolo
+trainer_script: scripts/train_mspc_neck.py
+
+data: data/tianchi_fabric/data_v2.yaml
+model: experiments/exp001_tianchi_yolov12n_baseline_1280/weights/best.pt
+epochs: 200
+batch: 8
+imgsz: 1280
+rect: false
+seed: 0
+patience: 0
+close_mosaic: 20
+device: 0
+workers: 8
+exist_ok: false
+
+mosaic: 1.0
+mixup: 0.1
+copy_paste: 0.1
+auto_augment: randaugment
+
+mspc_layers: [15, 18]
+
+depends_on:
+  - exp001_tianchi_yolov12n_baseline_1280
+
+required_outputs:
+  - results.csv
+  - results.png
+  - weights/best.pt
+  - weights/last.pt

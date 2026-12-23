@@ -1,0 +1,48 @@
+{
+  "architecture": "yolov12n_mspc_neck",
+  "source_checkpoint": "experiments/exp001_tianchi_yolov12n_baseline_1280/weights/best.pt",
+  "replaced_layers": [
+    15,
+    18
+  ],
+  "branches": [
+    "3x3",
+    "1x3",
+    "3x1"
+  ],
+  "initialization": "3x3 weights copied; 1x3 and 3x1 branches zero-initialized",
+  "initialization_max_abs_diff": 0.0,
+  "total_parameters": 2649174,
+  "layers": [
+    {
+      "layer": 15,
+      "old_module": "Conv",
+      "new_module": "MSPC",
+      "in_channels": 64,
+      "out_channels": 64,
+      "stride": 2,
+      "old_params": 36992,
+      "new_params": 61568,
+      "branches": [
+        "3x3",
+        "1x3",
+        "3x1"
+      ]
+    },
+    {
+      "layer": 18,
+      "old_module": "Conv",
+      "new_module": "MSPC",
+      "in_channels": 128,
+      "out_channels": 128,
+      "stride": 2,
+      "old_params": 147712,
+      "new_params": 246016,
+      "branches": [
+        "3x3",
+        "1x3",
+        "3x1"
+      ]
+    }
+  ]
+}

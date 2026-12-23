@@ -14,11 +14,14 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 EXPERIMENTS_DIR = ROOT / "experiments"
 DEFAULT_TAIL_THRESHOLD = 50
 DEFAULT_MID_THRESHOLD = 200
@@ -147,7 +150,11 @@ def compute_recall_at_threshold(
         predictions_for_image = predictions_by_image.get(image_id, [])
         pred_by_class = defaultdict(list)
         for prediction in predictions_for_image:
-            pred_by_class[int(prediction["category_id"])].append(prediction)
+            # Ultralytics writes predictions.json with COCO-style 1-based class
+            # ids, while YOLO labels and Ultralytics metrics use 0-based ids.
+            class_id = int(prediction["category_id"]) - 1
+            if class_id >= 0:
+                pred_by_class[class_id].append(prediction)
 
         for class_id, preds in pred_by_class.items():
             candidates = gt_by_class[class_id]

@@ -66,6 +66,27 @@ class RunExperimentTests(unittest.TestCase):
         data_argument = next(item for item in command if item.startswith("data="))
         self.assertTrue(Path(data_argument.removeprefix("data=")).is_absolute())
 
+    def test_build_yolo_command_supports_custom_trainer_script(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            script = tmp_root / "scripts" / "train_custom.py"
+            script.parent.mkdir(parents=True)
+            script.write_text("print('custom')\n", encoding="utf-8")
+            config = {
+                "type": "yolo",
+                "trainer_script": "scripts/train_custom.py",
+            }
+            with patch.object(runner, "ROOT", tmp_root):
+                command = runner.build_command(config, "exp_custom")
+            self.assertEqual(command, [sys.executable, str(script.resolve()), "exp_custom"])
+
+    def test_stopped_marker_blocks_restart(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            exp_dir = Path(tmp)
+            (exp_dir / ".stopped").write_text("{}", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, "marked stopped"):
+                runner.check_running_state(exp_dir)
+
     def test_end_to_end_markers_require_validation_and_evaluation(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_root = Path(tmp)

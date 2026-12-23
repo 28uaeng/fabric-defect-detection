@@ -50,7 +50,8 @@ python scripts/evaluate_experiment.py exp001_tianchi_yolov12n_baseline_1280
 - [x] 天池工业数据集整理（12406张，34类，YOLO格式）
 - [x] 类别感知训练/验证划分与数据质量检查
 - [x] 实验管理、自动校验和逐类评估工具
-- [ ] 天池 YOLOv12n 基线重跑
+- [x] 天池 YOLOv12n 基线与对照实验（exp001-003、exp008-009）
+- [x] 错误分析、NMS 冲突审计与后处理复核
 - [ ] 多通道GAN降噪模块重跑
 - [ ] CNN-YOLOv12双分支模型重跑
 - [ ] 异步对比学习框架重跑

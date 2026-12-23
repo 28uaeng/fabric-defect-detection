@@ -100,6 +100,13 @@ def check_dependencies(config: dict) -> None:
 def build_command(config: dict, exp_id: str) -> list[str]:
     exp_type = config.get("type", "yolo")
     if exp_type == "yolo":
+        trainer_script = config.get("trainer_script")
+        if trainer_script:
+            script_path = (ROOT / trainer_script).resolve()
+            if not script_path.is_file():
+                raise FileNotFoundError(f"Trainer script not found: {script_path}")
+            return [sys.executable, str(script_path), exp_id]
+
         # The managed directory is created before Ultralytics starts. The runner
         # checks required outputs first, so reusing that exact directory is safe.
         effective = dict(config)
@@ -222,6 +229,12 @@ def check_running_state(exp_dir: Path) -> None:
         raise RuntimeError(
             f"Stale or active run marker found: {running}. "
             "Inspect the experiment before starting it again."
+        )
+    stopped = exp_dir / ".stopped"
+    if stopped.exists():
+        raise RuntimeError(
+            f"Experiment is marked stopped: {stopped}. "
+            "Archive it before starting a replacement experiment."
         )
     complete = exp_dir / ".complete"
     if complete.exists():

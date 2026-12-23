@@ -80,10 +80,47 @@ experiments:
     reason: Real noisy-clean pairs are required before integration.
 
   exp007_tianchi_yolov12n_1536_aug_lowlr:
-    status: ready
+    status: stopped
     type: yolo
     purpose: Conservative low-LR fine-tuning of 1536 baseline with weaker augmentation
     depends_on:
       - exp003_tianchi_yolov12n_1536_baseline
-    expected_metrics: null
+    expected_metrics:
+      mAP50: 0.37094
+      mAP50_95: 0.15043
+      best_epoch: 2
+      epochs_completed: 15
+      note: Manual stop after no meaningful improvement; configuration does not support the intended low-LR fine-tuning claim.
+
+  exp008_tianchi_yolov12n_mspc_neck_1280:
+    status: completed
+    type: yolo
+    purpose: Test directional multi-scale strip convolution in the detection neck at 1280 resolution
+    depends_on:
+      - exp001_tianchi_yolov12n_baseline_1280
+    control: exp002_tianchi_yolov12n_aug_1280
+    expected_metrics:
+      mAP50: 0.39618
+      mAP50_95: 0.18923
+      precision: 0.47561
+      recall: 0.42498
+      best_epoch: 200
+      epochs_completed: 200
+      note: No statistically meaningful overall improvement over exp002; tail AP50 slightly lower.
+
+  exp009_tianchi_yolov12n_balclass_1280:
+    status: completed
+    type: yolo
+    purpose: Test deterministic rare-class image oversampling for the 34-class long-tail problem
+    depends_on:
+      - exp001_tianchi_yolov12n_baseline_1280
+    control: exp002_tianchi_yolov12n_aug_1280
+    expected_metrics:
+      mAP50: 0.39962
+      mAP50_95: 0.19282
+      precision: 0.47629
+      recall: 0.40240
+      best_epoch: 199
+      epochs_completed: 200
+      note: Raw mAP is highest, but gain is dominated by one 5-box validation class; fixed-threshold F1 is lower than exp002.
 

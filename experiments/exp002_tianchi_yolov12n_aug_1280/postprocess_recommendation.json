@@ -1,0 +1,33 @@
+{
+  "model": "experiments/exp002_tianchi_yolov12n_aug_1280/weights/best.pt",
+  "imgsz": 1280,
+  "conf": 0.16,
+  "iou": 0.4,
+  "nms_policy": "guarded_conflict",
+  "cross_class_conflict_rule": {
+    "winner_min_score": 0.5,
+    "loser_max_score": 0.25
+  },
+  "agnostic_nms": false,
+  "ultralytics_native": false,
+  "requires_custom_nms": true,
+  "max_det": 300,
+  "status": "validation_candidate_requires_independent_test",
+  "selection_method": "5-fold cross-validation on validation predictions",
+  "selection_stability": "5/5 folds selected conf=0.16 and NMS IoU=0.4",
+  "validation_f1_class_aware_conf_0.25": 0.4701959149645686,
+  "validation_f1_unguarded_agnostic": 0.5075158227848101,
+  "validation_f1_recommended": 0.5137821113819614,
+  "validation_precision": 0.5469061876247505,
+  "validation_recall": 0.48444130127298446,
+  "validation_true_positives": 1370,
+  "validation_false_positives": 1135,
+  "nms_conflict_audit": {
+    "validation_ground_truth_cross_class_overlap_pairs_iou_gt_0.4": 2,
+    "unguarded_cross_class_true_positives_lost": 94,
+    "guarded_cross_class_true_positives_lost": 7,
+    "unguarded_net_true_positive_delta": -117,
+    "guarded_net_true_positive_delta": -30
+  },
+  "note": "Do not enable Ultralytics agnostic_nms=True for deployment: it suppressed 94 baseline-matched true positives. Apply the guarded conflict rule with scripts.tune_postprocess.apply_nms or an integrated custom predictor. Standard mAP evaluation must still use low confidence and class-aware NMS."
+}

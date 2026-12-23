@@ -38,13 +38,13 @@ class EvaluateExperimentTests(unittest.TestCase):
             predictions = [
                 {
                     "image_id": "img1",
-                    "category_id": 1,
+                    "category_id": 2,
                     "bbox": [0, 0, 5, 5],
                     "score": 0.9,
                 },
                 {
                     "image_id": "img1",
-                    "category_id": 1,
+                    "category_id": 2,
                     "bbox": [8, 8, 1, 1],
                     "score": 0.1,
                 },

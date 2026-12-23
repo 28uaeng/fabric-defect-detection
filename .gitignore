@@ -37,6 +37,7 @@ experiments/*/command.sh
 experiments/*/.complete
 experiments/*/.running
 experiments/*/.failed
+experiments/*/.stopped
 experiments/*/.validation_failed
 experiments/*/.evaluation_failed
 experiments/*/events.out.tfevents.*

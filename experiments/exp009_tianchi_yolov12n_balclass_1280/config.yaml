@@ -1,0 +1,33 @@
+name: tianchi_yolov12n_balclass_1280
+type: yolo
+trainer_script: scripts/train_balanced_sampler.py
+
+data: data/tianchi_fabric/data_v2.yaml
+model: experiments/exp001_tianchi_yolov12n_baseline_1280/weights/best.pt
+epochs: 200
+batch: 8
+imgsz: 1280
+rect: false
+seed: 0
+patience: 0
+close_mosaic: 20
+device: 0
+workers: 8
+exist_ok: false
+
+mosaic: 1.0
+mixup: 0.1
+copy_paste: 0.1
+auto_augment: randaugment
+
+balance_target_images: 48
+max_repeat: 4
+
+depends_on:
+  - exp001_tianchi_yolov12n_baseline_1280
+
+required_outputs:
+  - results.csv
+  - results.png
+  - weights/best.pt
+  - weights/last.pt
