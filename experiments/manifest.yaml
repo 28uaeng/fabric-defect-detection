@@ -124,3 +124,12 @@ experiments:
       epochs_completed: 200
       note: Raw mAP is highest, but gain is dominated by one 5-box validation class; fixed-threshold F1 is lower than exp002.
 
+  exp010_tianchi_yolov12n_cls_balanced_1280:
+    status: ready
+    type: yolo
+    purpose: Test class-balanced positive BCE weights for the 34-class long-tail classification problem
+    depends_on:
+      - exp001_tianchi_yolov12n_baseline_1280
+    control: exp002_tianchi_yolov12n_aug_1280
+    expected_metrics: null
+

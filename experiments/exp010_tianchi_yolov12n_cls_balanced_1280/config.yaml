@@ -1,0 +1,37 @@
+name: tianchi_yolov12n_cls_balanced_1280
+type: yolo
+trainer_script: scripts/train_class_balanced_bce.py
+
+data: data/tianchi_fabric/data_v2.yaml
+model: experiments/exp001_tianchi_yolov12n_baseline_1280/weights/best.pt
+epochs: 200
+batch: 8
+imgsz: 1280
+rect: false
+seed: 0
+patience: 30
+close_mosaic: 20
+device: 0
+workers: 8
+exist_ok: false
+
+mosaic: 1.0
+mixup: 0.1
+copy_paste: 0.1
+auto_augment: randaugment
+
+classification_loss:
+  method: inverse_frequency_sqrt
+  apply_to: positive_bce_term
+  power: 0.5
+  min_weight: 0.5
+  max_weight: 3.0
+
+depends_on:
+  - exp001_tianchi_yolov12n_baseline_1280
+
+required_outputs:
+  - results.csv
+  - results.png
+  - weights/best.pt
+  - weights/last.pt
