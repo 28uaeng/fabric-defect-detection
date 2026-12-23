@@ -1,0 +1,253 @@
+{
+  "method": "inverse_frequency_sqrt",
+  "apply_to": "positive_bce_term",
+  "power": 0.5,
+  "min_weight": 0.5,
+  "max_weight": 3.0,
+  "formula": "clip((total_boxes / (num_classes * class_boxes)) ** power, min_weight, max_weight)",
+  "num_classes": 34,
+  "images": 7661,
+  "labeled_images": 4731,
+  "background_images": 2930,
+  "boxes": 6695,
+  "classes": [
+    {
+      "class_id": 0,
+      "name": "三丝",
+      "boxes": 742,
+      "raw_weight": 0.5151501893997192,
+      "weight": 0.5151501893997192
+    },
+    {
+      "class_id": 1,
+      "name": "云织",
+      "boxes": 7,
+      "raw_weight": 5.30379581451416,
+      "weight": 3.0
+    },
+    {
+      "class_id": 2,
+      "name": "修痕",
+      "boxes": 107,
+      "raw_weight": 1.3565753698349,
+      "weight": 1.3565753698349
+    },
+    {
+      "class_id": 3,
+      "name": "双纬",
+      "boxes": 14,
+      "raw_weight": 3.7503502368927,
+      "weight": 3.0
+    },
+    {
+      "class_id": 4,
+      "name": "双经",
+      "boxes": 8,
+      "raw_weight": 4.961246967315674,
+      "weight": 3.0
+    },
+    {
+      "class_id": 5,
+      "name": "吊经",
+      "boxes": 114,
+      "raw_weight": 1.3142664432525635,
+      "weight": 1.3142664432525635
+    },
+    {
+      "class_id": 6,
+      "name": "整经结",
+      "boxes": 323,
+      "raw_weight": 0.7807905673980713,
+      "weight": 0.7807905673980713
+    },
+    {
+      "class_id": 7,
+      "name": "断氨纶",
+      "boxes": 326,
+      "raw_weight": 0.7771896719932556,
+      "weight": 0.7771896719932556
+    },
+    {
+      "class_id": 8,
+      "name": "断经",
+      "boxes": 207,
+      "raw_weight": 0.9753279089927673,
+      "weight": 0.9753279089927673
+    },
+    {
+      "class_id": 9,
+      "name": "星跳",
+      "boxes": 156,
+      "raw_weight": 1.123501181602478,
+      "weight": 1.123501181602478
+    },
+    {
+      "class_id": 10,
+      "name": "松经",
+      "boxes": 286,
+      "raw_weight": 0.8297606110572815,
+      "weight": 0.8297606110572815
+    },
+    {
+      "class_id": 11,
+      "name": "死皱",
+      "boxes": 63,
+      "raw_weight": 1.7679320573806763,
+      "weight": 1.7679320573806763
+    },
+    {
+      "class_id": 12,
+      "name": "毛粒",
+      "boxes": 131,
+      "raw_weight": 1.2260273694992065,
+      "weight": 1.2260273694992065
+    },
+    {
+      "class_id": 13,
+      "name": "水渍",
+      "boxes": 48,
+      "raw_weight": 2.025420665740967,
+      "weight": 2.025420665740967
+    },
+    {
+      "class_id": 14,
+      "name": "污渍",
+      "boxes": 174,
+      "raw_weight": 1.06380295753479,
+      "weight": 1.06380295753479
+    },
+    {
+      "class_id": 15,
+      "name": "油渍",
+      "boxes": 70,
+      "raw_weight": 1.677207589149475,
+      "weight": 1.677207589149475
+    },
+    {
+      "class_id": 16,
+      "name": "浆斑",
+      "boxes": 236,
+      "raw_weight": 0.9134395718574524,
+      "weight": 0.9134395718574524
+    },
+    {
+      "class_id": 17,
+      "name": "浪纹档",
+      "boxes": 24,
+      "raw_weight": 2.86437726020813,
+      "weight": 2.86437726020813
+    },
+    {
+      "class_id": 18,
+      "name": "烧毛痕",
+      "boxes": 36,
+      "raw_weight": 2.338754177093506,
+      "weight": 2.338754177093506
+    },
+    {
+      "class_id": 19,
+      "name": "百脚",
+      "boxes": 111,
+      "raw_weight": 1.3319083452224731,
+      "weight": 1.3319083452224731
+    },
+    {
+      "class_id": 20,
+      "name": "破洞",
+      "boxes": 226,
+      "raw_weight": 0.9334297180175781,
+      "weight": 0.9334297180175781
+    },
+    {
+      "class_id": 21,
+      "name": "磨痕",
+      "boxes": 51,
+      "raw_weight": 1.9649465084075928,
+      "weight": 1.9649465084075928
+    },
+    {
+      "class_id": 22,
+      "name": "稀密档",
+      "boxes": 201,
+      "raw_weight": 0.9897780418395996,
+      "weight": 0.9897780418395996
+    },
+    {
+      "class_id": 23,
+      "name": "筘路",
+      "boxes": 45,
+      "raw_weight": 2.0918452739715576,
+      "weight": 2.0918452739715576
+    },
+    {
+      "class_id": 24,
+      "name": "粗经",
+      "boxes": 145,
+      "raw_weight": 1.1653378009796143,
+      "weight": 1.1653378009796143
+    },
+    {
+      "class_id": 25,
+      "name": "粗维",
+      "boxes": 664,
+      "raw_weight": 0.5445675849914551,
+      "weight": 0.5445675849914551
+    },
+    {
+      "class_id": 26,
+      "name": "纬纱不良",
+      "boxes": 39,
+      "raw_weight": 2.247002363204956,
+      "weight": 2.247002363204956
+    },
+    {
+      "class_id": 27,
+      "name": "纬缩",
+      "boxes": 317,
+      "raw_weight": 0.788145124912262,
+      "weight": 0.788145124912262
+    },
+    {
+      "class_id": 28,
+      "name": "结头",
+      "boxes": 1427,
+      "raw_weight": 0.3714700937271118,
+      "weight": 0.5
+    },
+    {
+      "class_id": 29,
+      "name": "色差档",
+      "boxes": 32,
+      "raw_weight": 2.480623483657837,
+      "weight": 2.480623483657837
+    },
+    {
+      "class_id": 30,
+      "name": "花板跳",
+      "boxes": 95,
+      "raw_weight": 1.4397066831588745,
+      "weight": 1.4397066831588745
+    },
+    {
+      "class_id": 31,
+      "name": "跳纱",
+      "boxes": 65,
+      "raw_weight": 1.7405205965042114,
+      "weight": 1.7405205965042114
+    },
+    {
+      "class_id": 32,
+      "name": "跳花",
+      "boxes": 55,
+      "raw_weight": 1.8921452760696411,
+      "weight": 1.8921452760696411
+    },
+    {
+      "class_id": 33,
+      "name": "轧痕",
+      "boxes": 150,
+      "raw_weight": 1.145750880241394,
+      "weight": 1.145750880241394
+    }
+  ]
+}
